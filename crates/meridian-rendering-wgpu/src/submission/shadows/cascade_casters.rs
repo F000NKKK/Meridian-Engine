@@ -6,7 +6,7 @@ use meridian_gac::Aabb;
 use meridian_rendering_domain::Frustum;
 
 use crate::submission::PreparedBatch;
-use crate::submission::instance_data::INSTANCE_STRIDE;
+use crate::submission::layout::INSTANCE_STRIDE;
 use crate::{Buffer, BufferUsage, Device};
 
 /// A run of one batch's instances, in the cascade's own instance buffer.

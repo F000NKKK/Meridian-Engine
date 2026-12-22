@@ -8,7 +8,7 @@ use meridian_rendering_domain::{
 };
 
 use super::batching::BindGroupCache;
-use super::instance_data::push_instance;
+use super::layout::push_instance;
 use super::main_pipelines::PipelineKey;
 use super::skinning::{MeshPose, SkinJob};
 use super::{DrawKind, PreparedBatch, SceneAssets, SceneRenderer};

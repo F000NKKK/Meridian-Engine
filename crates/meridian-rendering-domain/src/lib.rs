@@ -10,13 +10,10 @@ mod camera;
 mod environment;
 mod fly;
 mod frustum;
-mod graph_resource_id;
 mod light;
 mod mesh_handle;
 mod morph;
 mod render_graph;
-mod render_graph_error;
-mod render_pass;
 pub mod scene;
 mod shader_handle;
 mod shapes;
@@ -38,13 +35,12 @@ pub use environment::{
 };
 pub use fly::{FlyCamera, FlyControls};
 pub use frustum::Frustum;
-pub use graph_resource_id::GraphResourceId;
 pub use light::{LightKind, LightSource, extract_lights};
 pub use mesh_handle::{MeshHandle, MeshMarker};
 pub use morph::{MeshMorph, MorphTarget, MorphWeights};
-pub use render_graph::{AllocationPlan, RenderGraph, ResourceLifetime};
-pub use render_graph_error::RenderGraphError;
-pub use render_pass::RenderPass;
+pub use render_graph::{
+    AllocationPlan, GraphResourceId, RenderGraph, RenderGraphError, RenderPass, ResourceLifetime,
+};
 pub use scene::{
     BlendMode, Camera2d, FrameScene, Light, Material, MaterialHandle, Mesh, MeshRenderer,
     Renderable3d, Scene2d, Scene3d, Sprite, View, cull_scene3d, extract_scene3d,

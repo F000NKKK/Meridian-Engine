@@ -16,7 +16,7 @@ mod bake_batches;
 mod batching;
 mod environment;
 mod gpu_mesh;
-mod instance_data;
+mod layout;
 mod main_pipelines;
 mod mesh_cache;
 mod prepared_batch;
@@ -31,11 +31,14 @@ mod skinning;
 mod submit_scene3d;
 #[cfg(test)]
 mod tests;
-mod uniform_bytes;
-mod vertex_layout;
 
 pub(crate) use bake_batches::bake_batches;
 pub(crate) use environment::GpuEnvironment;
+pub(crate) use layout::{
+    LIT_UNIFORM_BYTES, emissive_instance_layout, emissive_mapped_instance_layout,
+    instance_vertex_layout, lit_uniform_bytes, mat4_to_bytes, mesh_vertex_layout,
+    position_only_mesh_layout, shadow_instance_layout,
+};
 pub(crate) use prepared_batch::DrawKind;
 pub use prepared_batch::PreparedBatch;
 pub use prepared_scene::PreparedScene;
@@ -48,8 +51,3 @@ pub(crate) use shadows::{
     tile_rect,
 };
 pub use submit_scene3d::submit_scene3d;
-pub(crate) use uniform_bytes::{LIT_UNIFORM_BYTES, lit_uniform_bytes, mat4_to_bytes};
-pub(crate) use vertex_layout::{
-    emissive_instance_layout, emissive_mapped_instance_layout, instance_vertex_layout,
-    mesh_vertex_layout, position_only_mesh_layout, shadow_instance_layout,
-};

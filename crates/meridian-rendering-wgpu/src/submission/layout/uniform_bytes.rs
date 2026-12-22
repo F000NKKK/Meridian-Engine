@@ -7,8 +7,7 @@ use meridian_rendering_domain::{
     ShadowCascades, ShadowLight, ViewUniforms, spot_cone,
 };
 
-use super::MAX_LIGHTS;
-use super::environment::EnvironmentUniform;
+use crate::submission::{MAX_LIGHTS, environment::EnvironmentUniform};
 
 /// Bytes of one `LightData` entry.
 const LIGHT_BYTES: usize = 64;
@@ -47,18 +46,18 @@ fn vec3_to_padded_bytes(v: [f32; 3]) -> [u8; 16] {
 }
 
 /// Serializes a view's camera, shadow light, ambient colors and lights into the lit shaders'
-/// shared `Uniforms` layout (see [`LIT_UNIFORMS_AND_SHADING_WGSL`](super::LIT_UNIFORMS_AND_SHADING_WGSL)):
+/// shared `Uniforms` layout (see [`LIT_UNIFORMS_AND_SHADING_WGSL`](super::super::LIT_UNIFORMS_AND_SHADING_WGSL)):
 /// `view_proj` (64 bytes), the four cascades' `light_view_proj` (4 x 64),
 /// `cascade_far` and `cascade_bias` (16 each), `camera_pos` (16),
 /// `ambient_ground` (16), `ambient_sky` (16), `light_direction` (16),
-/// `light_count` (16), `shadow_caster` (16), then [`MAX_LIGHTS`](super::MAX_LIGHTS)
+/// `light_count` (16), `shadow_caster` (16), then [`MAX_LIGHTS`](super::super::MAX_LIGHTS)
 /// `LightData` entries (64 bytes each), then the environment's `env_sh` (9 x 16)
 /// and `env_params` (16), then the local lights' shadows (see
 /// `local_shadows_to_bytes`) — 1632 bytes more. Lights beyond
 /// the cap are dropped (logged once by the caller, not here — see
 /// `bake_batches`). `shadow_caster` is the index into
 /// `lights` of the shadow-casting light (see
-/// [`SceneRenderer::render_shadow_pass`](super::SceneRenderer::render_shadow_pass)), or `u32::MAX` if none —
+/// [`SceneRenderer::render_shadow_pass`](super::super::SceneRenderer::render_shadow_pass)), or `u32::MAX` if none —
 /// `shade`'s shadow lookup only ever matches a real light index, never
 /// `u32::MAX`, so "no shadow-casting light" safely degrades to "no
 /// light gets a shadow factor applied," not an out-of-bounds index.

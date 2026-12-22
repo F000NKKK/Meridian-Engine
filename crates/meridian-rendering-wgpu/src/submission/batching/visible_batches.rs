@@ -4,7 +4,7 @@ use meridian_gac::Aabb;
 use meridian_rendering_domain::Frustum;
 
 use crate::submission::PreparedBatch;
-use crate::submission::instance_data::INSTANCE_STRIDE;
+use crate::submission::layout::INSTANCE_STRIDE;
 use crate::{Buffer, BufferUsage, Device};
 
 /// The instances of a scene's batches that meet the camera's frustum, their

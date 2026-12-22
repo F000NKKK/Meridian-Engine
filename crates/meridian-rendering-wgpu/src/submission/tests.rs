@@ -169,7 +169,7 @@ async fn texture_registry_round_trips_a_real_upload() {
 
 #[test]
 fn an_instance_record_fills_its_layout_and_carries_matrix_and_surface() {
-    use super::instance_data::push_instance;
+    use super::layout::push_instance;
 
     let material = Material {
         base_color_factor: [0.1, 0.2, 0.3, 0.4],
@@ -208,7 +208,7 @@ fn an_instance_record_fills_its_layout_and_carries_matrix_and_surface() {
 
 #[test]
 fn a_mapped_emissive_goes_to_its_own_slot_and_bloom_reads_none() {
-    use super::instance_data::push_instance;
+    use super::layout::push_instance;
 
     let material = Material {
         emissive: [0.5, 0.6, 0.7],
