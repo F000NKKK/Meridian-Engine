@@ -52,6 +52,8 @@ jobs:
       - run: cargo fmt --all --check
       # Deny-level lints fail here; warn-level counts are gated by the backlog.
       - run: python3 scripts/clippy_backlog.py
+      - name: Verify the lint run did not rewrite the lockfile
+        run: git diff --exit-code -- Cargo.lock
       - run: ./build.sh check-deps
       - run: python3 .craftbook/tools/craftcheck check . --baseline .craftcheck-baseline
       - run: python3 .craftbook/tools/craftcheck deps . --baseline .craftcheck-deps-baseline
