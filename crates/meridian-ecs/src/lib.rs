@@ -29,8 +29,8 @@ mod entity;
 mod entity_location;
 mod hierarchy;
 mod query;
-mod scale;
 mod snapshot;
+mod spatial;
 #[cfg(test)]
 mod tests;
 mod tick;
@@ -53,7 +53,5 @@ pub use tick::Tick;
 pub use transform::Transform;
 pub use world::World;
 
-mod motor;
 mod position;
-mod rotor;
 pub use position::Position;
