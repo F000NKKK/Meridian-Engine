@@ -21,7 +21,7 @@ assert_eq!(source.read(&escape), Err(SourceError::Rejected(escape)));
 
 ## Depends on / used by
 
-- Depends on: [`meridian-asset-app`](../meridian-asset-app), `ureq` (without TLS), `percent-encoding`
+- Depends on: [`meridian-asset-app`](../meridian-asset-app), `ureq` (rustls HTTPS), `percent-encoding`
 - Used by: the composition root
 
 ## License

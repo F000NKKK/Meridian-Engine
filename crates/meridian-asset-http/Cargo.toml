@@ -12,12 +12,12 @@ readme = "README.md"
 meridian-asset-app = { workspace = true }
 percent-encoding = "2"
 thiserror = { workspace = true }
-# `https` through rustls with `ring` and the Mozilla roots (ADR 028).
+# `https` through rustls and the Mozilla roots (ADR 028).
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 
 [dev-dependencies]
-# The loopback TLS server of the tests; the same `ring` provider `ureq` uses.
-rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# The loopback TLS server of the tests; AWS-LC, matching the locked ureq 3.6 provider.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 
 [lints]
 workspace = true

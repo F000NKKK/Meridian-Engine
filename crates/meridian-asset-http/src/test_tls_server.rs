@@ -33,7 +33,7 @@ pub(crate) fn serve_tls(routes: Vec<Route>) -> (String, Seen) {
 }
 
 fn server_config() -> ServerConfig {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let chain = vec![CertificateDer::from(CERTIFICATE)];
     let key = PrivateKeyDer::from(PrivatePkcs8KeyDer::from(KEY));
     ServerConfig::builder_with_provider(provider)

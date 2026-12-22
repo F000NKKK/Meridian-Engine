@@ -5,6 +5,8 @@
 Accepted. Follows [ADR 027](027-background-asset-loading.md) D4, which expected
 an HTTP source to use `tokio` inside the adapter; it does not need to.
 Amended 2026-10-28: `https` is supported (D2), after the licence allow-list grew.
+Amended 2026-12-22: the locked `ureq` 3.6 uses AWS-LC by default; the loopback
+TLS test server uses the same non-deprecated provider.
 
 ## Context
 
@@ -14,7 +16,7 @@ runs on a `BackgroundPool` thread, so the adapter is a blocking HTTP client.
 nothing, and `async` stays reserved for the frame-side I/O it was adopted for
 (ADR 009).
 
-TLS was the hard part. `ureq`'s `rustls` feature pulls in `ring` and the
+TLS was the hard part. At adoption, `ureq`'s `rustls` feature pulled in `ring` and the
 Mozilla root bundle (`webpki-roots`). The first version shipped without TLS
 because `deny.toml` did not allow the licences involved (OpenSSL on older `ring`
 releases, `CDLA-Permissive-2.0` for the roots) and a licence is added by a
@@ -49,7 +51,7 @@ outside RFC 3986's unreserved set is percent-encoded.
 
 ## Consequences
 
-- The TLS stack (`rustls`, `ring`, `webpki-roots`) is now in the build of every
+- The TLS stack (`rustls`, `aws-lc-rs`, `webpki-roots`) is now in the build of every
   binary that depends on `sdk`. The roots are compiled in, so they age with the
   release: a long-lived game updates them by rebuilding.
 - The crate is tested against one-thread loopback servers in its own tests
