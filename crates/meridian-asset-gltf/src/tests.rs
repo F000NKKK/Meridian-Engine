@@ -1,6 +1,6 @@
 //! Decoding hand-built GLB and glTF files.
 
-use meridian_asset_domain::{Decoder, ModelAsset};
+use meridian_asset_domain::{Decoder, MaterialBlend, ModelAsset};
 
 use crate::{GltfDecoder, GltfError};
 
@@ -346,4 +346,22 @@ fn an_external_image_is_read_from_the_supplied_files() {
     );
     let model = GltfDecoder::decode_with(&glb(&json, &triangle_bin()), &resources).unwrap();
     assert_eq!(model.images[0].bytes, [1, 2, 3]);
+}
+
+#[test]
+fn alpha_blend_survives_gltf_decoding() {
+    let json = document(
+        "",
+        "",
+        r#", "material": 0"#,
+        r#", "materials": [{"alphaMode": "BLEND", "pbrMetallicRoughness": {
+            "baseColorFactor": [1, 1, 1, 0.01]}}]"#,
+    );
+    let model = GltfDecoder.decode(&glb(&json, &triangle_bin())).unwrap();
+    assert_eq!(model.parts[0].material.blend, MaterialBlend::AlphaBlend);
+    assert_eq!(model.parts[0].material.base_color[3], 0.01);
+    assert_eq!(
+        decode("", "").unwrap().parts[0].material.blend,
+        MaterialBlend::Opaque
+    );
 }

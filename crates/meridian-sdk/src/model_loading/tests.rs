@@ -1,8 +1,8 @@
 //! Tests of model registration.
 
-use meridian_asset_domain::{EncodedImage, ModelAsset, ModelMaterial, ModelPart};
+use meridian_asset_domain::{EncodedImage, MaterialBlend, ModelAsset, ModelMaterial, ModelPart};
 use meridian_rendering_app::testing::FakeTextureStore;
-use meridian_rendering_domain::MeshRegistry;
+use meridian_rendering_domain::{BlendMode, MeshRegistry};
 
 use super::*;
 
@@ -173,4 +173,27 @@ fn a_skinned_part_registers_its_skin_and_names_its_skeleton() {
     assert_eq!(loaded.pieces[0].skeleton, Some(2));
     let skin = meshes.get(loaded.pieces[0].mesh).unwrap().skin.as_ref();
     assert_eq!(skin.map(|skin| skin.joints[0]), Some([0, 1, 0, 0]));
+}
+
+#[test]
+fn alpha_blend_gltf_material_uses_transparent_draw_state() {
+    let material = ModelMaterial {
+        blend: MaterialBlend::AlphaBlend,
+        base_color: [1.0, 1.0, 1.0, 0.01],
+        ..ModelMaterial::default()
+    };
+    let model = ModelAsset {
+        parts: vec![triangle(material), triangle(ModelMaterial::default())],
+        ..ModelAsset::default()
+    };
+    let pieces = register(
+        model,
+        &mut MeshRegistry::new(),
+        &mut FakeTextureStore::new(),
+    )
+    .unwrap()
+    .pieces;
+    assert_eq!(pieces[0].material.blend, BlendMode::AlphaBlend);
+    assert_eq!(pieces[0].material.base_color_factor[3], 0.01);
+    assert_eq!(pieces[1].material.blend, BlendMode::Opaque);
 }

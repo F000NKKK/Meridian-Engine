@@ -7,7 +7,7 @@ use super::{BatchKey, DrawState, OrderedDraw, order_draws};
 pub struct DrawItem {
     /// Decides which draws may share a call.
     pub key: BatchKey,
-    /// Squared distance from the camera to the draw's origin.
+    /// Squared distance from the camera to the draw's sort point.
     pub distance_squared: f32,
 }
 

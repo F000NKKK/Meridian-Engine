@@ -7,7 +7,7 @@ use super::DrawState;
 pub struct OrderedDraw {
     /// The draw's composite state.
     pub state: DrawState,
-    /// Squared distance from the camera to the draw's origin.
+    /// Squared distance from the camera to the draw's sort point.
     pub distance_squared: f32,
 }
 

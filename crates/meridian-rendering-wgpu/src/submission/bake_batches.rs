@@ -70,17 +70,26 @@ impl<'a> Resolved<'a> {
     /// The item to plan for the renderable at `index`; a posed one gets a
     /// batch of its own since its vertices are its own.
     fn item(&self, eye: Vec3, index: usize) -> DrawItem {
+        let state = DrawState::of(self.material);
         let origin = self.frame.transform_point(Vec3::ZERO);
+        let sort_point = if state.blends() && !self.is_posed() {
+            self.source.bounds().map_or(origin, |bounds| {
+                let world = scaled_world_bounds(&bounds, self.scale, self.frame);
+                (world.min + world.max) * 0.5
+            })
+        } else {
+            origin
+        };
         DrawItem {
             key: BatchKey {
                 mesh: self.mesh,
                 maps: self.maps,
                 lit: !self.material.unlit,
-                state: DrawState::of(self.material),
+                state,
                 casts_shadow: self.casts_shadow,
                 own: self.is_posed().then_some(index),
             },
-            distance_squared: (origin - eye).length_squared(),
+            distance_squared: (sort_point - eye).length_squared(),
         }
     }
 }
@@ -276,5 +285,45 @@ fn textured_bind_group(
         )
     } else {
         device.create_textured_bind_group(pipeline, uniform, albedo, &renderer.sampler)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use meridian_rendering_domain::BlendMode;
+
+    use super::*;
+
+    #[test]
+    fn transparent_pieces_with_a_shared_origin_sort_by_geometry() {
+        let material = Material {
+            blend: BlendMode::AlphaBlend,
+            ..Material::default()
+        };
+        let frame = Motor3::identity();
+        let source = MeshSource {
+            positions: vec![[0.0, 0.0, 3.0], [0.0, 0.0, 5.0]],
+            normals: Vec::new(),
+            uvs: Vec::new(),
+            indices: Vec::new(),
+            skin: None,
+            morph: None,
+        };
+        let resolved = Resolved {
+            mesh: MeshHandle::new(meridian_memory::Handle::default()),
+            source: &source,
+            material: &material,
+            frame: &frame,
+            scale: Scale3::UNIT,
+            maps: MaterialMaps::default(),
+            casts_shadow: false,
+            palette: None,
+            morph_weights: None,
+        };
+        assert_eq!(resolved.item(Vec3::ZERO, 0).distance_squared, 16.0);
+        assert_eq!(
+            resolved.item(Vec3::new(0.0, 0.0, 10.0), 0).distance_squared,
+            36.0
+        );
     }
 }

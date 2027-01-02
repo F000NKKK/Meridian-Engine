@@ -1,8 +1,8 @@
 //! A glTF material as the renderer uses it.
 
 use gltf::Material;
-use gltf::material::{NormalTexture, OcclusionTexture};
-use meridian_asset_domain::ModelMaterial;
+use gltf::material::{AlphaMode, NormalTexture, OcclusionTexture};
+use meridian_asset_domain::{MaterialBlend, ModelMaterial};
 
 /// The factors and textures of `material`: base colour, metalness and
 /// roughness, normal, occlusion and emissive.
@@ -15,6 +15,10 @@ pub(crate) fn read(material: &Material<'_>) -> ModelMaterial {
         base_color_image: pbr
             .base_color_texture()
             .map(|info| info.texture().source().index()),
+        blend: match material.alpha_mode() {
+            AlphaMode::Blend => MaterialBlend::AlphaBlend,
+            AlphaMode::Opaque | AlphaMode::Mask => MaterialBlend::Opaque,
+        },
         metallic: pbr.metallic_factor(),
         roughness: pbr.roughness_factor(),
         metallic_roughness_image: pbr

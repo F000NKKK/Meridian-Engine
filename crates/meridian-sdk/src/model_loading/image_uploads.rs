@@ -2,9 +2,9 @@
 
 use std::collections::HashMap;
 
-use meridian_asset_domain::{Decoder, EncodedImage, ImageAsset, ModelMaterial};
+use meridian_asset_domain::{Decoder, EncodedImage, ImageAsset, MaterialBlend, ModelMaterial};
 use meridian_rendering_app::TextureStore;
-use meridian_rendering_domain::{Material, TextureHandle};
+use meridian_rendering_domain::{BlendMode, Material, TextureHandle};
 
 use crate::any_image_decoder::AnyImageDecoder;
 
@@ -56,6 +56,10 @@ impl<'a, S: TextureStore> ImageUploads<'a, S> {
             occlusion: self.linear(source.occlusion_image),
             emissive_map: self.colour(source.emissive_image),
             base_color_factor: source.base_color,
+            blend: match source.blend {
+                MaterialBlend::Opaque => BlendMode::Opaque,
+                MaterialBlend::AlphaBlend => BlendMode::AlphaBlend,
+            },
             metallic: source.metallic,
             roughness: source.roughness,
             normal_scale: source.normal_scale,

@@ -1,5 +1,7 @@
 //! The surface of one model part.
 
+use crate::MaterialBlend;
+
 /// The parts of a PBR metallic-roughness material the renderer uses today
 /// (ADRs 032 and 033).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -10,6 +12,8 @@ pub struct ModelMaterial {
     /// Index into [`ModelAsset::images`](crate::ModelAsset::images) of the
     /// base colour texture.
     pub base_color_image: Option<usize>,
+    /// Whether the source requests alpha compositing.
+    pub blend: MaterialBlend,
     /// Metalness factor in `[0, 1]` (glTF's default is 1).
     pub metallic: f32,
     /// Roughness factor in `[0, 1]` (glTF's default is 1).
@@ -37,6 +41,7 @@ impl Default for ModelMaterial {
         Self {
             base_color: [1.0; 4],
             base_color_image: None,
+            blend: MaterialBlend::Opaque,
             metallic: 1.0,
             roughness: 1.0,
             metallic_roughness_image: None,
